@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Audiobook</title>
+    <link rel="stylesheet" 
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body class="p-4">
+
+    <h1 class="mb-4">Add New Audiobook</h1>
+
+    <!-- Form to add a new audiobook -->
+    <form th:action="@{/audiobooks/add}" th:object="${audiobook}" method="post" class="w-50">
+
+        <!-- Title -->
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" th:field="*{title}" class="form-control" required>
+        </div>
+
+        <!-- Author -->
+        <div class="mb-3">
+            <label class="form-label">Author</label>
+            <input type="text" th:field="*{author}" class="form-control" required>
+        </div>
+
+        <!-- Duration -->
+        <div class="mb-3">
+            <label class="form-label">Duration (minutes)</label>
+            <input type="number" th:field="*{duration}" class="form-control" min="1" required>
+        </div>
+
+        <!-- Genre -->
+        <div class="mb-3">
+            <label class="form-label">Genre</label>
+            <input type="text" th:field="*{genre}" class="form-control" required>
+        </div>
+
+        <!-- Release Date -->
+        <div class="mb-3">
+            <label class="form-label">Release Date</label>
+            <input type="date" th:field="*{releaseDate}" class="form-control" required>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea th:field="*{description}" class="form-control" rows="4"></textarea>
+        </div>
+
+        <!-- Buttons -->
+        <button type="submit" class="btn btn-success">Save</button>
+        <a href="/audiobooks" class="btn btn-secondary ms-2">Cancel</a>
+
+    </form>
+
+</body>
+</html>

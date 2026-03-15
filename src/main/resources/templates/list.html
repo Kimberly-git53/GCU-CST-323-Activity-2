@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Audiobooks</title>
+    <!-- Bootstrap CSS for styling -->
+    <link rel="stylesheet" 
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="p-4">
+
+    <h1 class="mb-4">Audiobook Library</h1>
+    <!-- Button to add a new audiobook -->
+    <a href="/audiobooks/add" class="btn btn-primary mb-3">Add New Audiobook</a>
+    <!-- Table to display the list of audiobooks -->
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <!-- Table headers for audiobook attributes -->
+                <th>Title</th>
+                <th>Author</th>
+                <th>Duration (min)</th>
+                <th>Genre</th>
+                <th>Release Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="audiobook : ${audiobooks}">
+                <!-- Display audiobook attributes in table cells -->
+                <td th:text="${audiobook.title}"></td>
+                <td th:text="${audiobook.author}"></td>
+                <td th:text="${audiobook.duration}"></td>
+                <td th:text="${audiobook.genre}"></td>
+                <td th:text="${audiobook.releaseDate}"></td>
+                <td>
+                    <!-- Action buttons for each audiobook: Details, Edit, Delete -->
+                    <a th:href="@{'/audiobooks/' + ${audiobook.id}}" class="btn btn-info btn-sm">Details</a>
+                    <a th:href="@{'/audiobooks/edit/' + ${audiobook.id}}" class="btn btn-warning btn-sm">Edit</a>
+                    <a th:href="@{'/audiobooks/delete/' + ${audiobook.id}}" class="btn btn-danger btn-sm"
+                    onclick="return confirm('Are you sure you want to delete this audiobook?');">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
